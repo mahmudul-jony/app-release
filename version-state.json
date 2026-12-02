@@ -12,7 +12,7 @@
       "flutter_version": "3.41.9",
       "flutter_channel": "stable",
       "java_version": "17",
-      "updated_at": "2026-12-02T10:14:27.495056+00:00",
+      "updated_at": "2026-12-02T10:19:07.949904+00:00",
       "channels": {
         "production": {
           "channel": "production",
@@ -28,47 +28,28 @@
         },
         "development": {
           "channel": "development",
-          "version_name": "1.0.45",
-          "build_number": 48,
-          "release_tag": "onewallet-v1.0.45+48-development",
-          "apk_asset_name": "onewallet-v1.0.45+48-development.apk",
-          "apk_download_url": "https://github.com/mahmudul-jony/app-release/releases/download/onewallet-v1.0.45+48-development/onewallet-v1.0.45+48-development.apk",
-          "sha256_download_url": "https://github.com/mahmudul-jony/app-release/releases/download/onewallet-v1.0.45+48-development/onewallet-v1.0.45+48-development.apk.sha256",
-          "commit_sha": "d0641269547af8da359fe64350d5b54f061e246c",
-          "published_at": "2026-12-02T09:39:29.885126+00:00",
-          "run_id": "46852427934"
+          "version_name": "1.0.46",
+          "build_number": 49,
+          "release_tag": "onewallet-v1.0.46+49-development",
+          "apk_asset_name": "onewallet-v1.0.46+49-development.apk",
+          "apk_download_url": "https://github.com/mahmudul-jony/app-release/releases/download/onewallet-v1.0.46+49-development/onewallet-v1.0.46+49-development.apk",
+          "sha256_download_url": "https://github.com/mahmudul-jony/app-release/releases/download/onewallet-v1.0.46+49-development/onewallet-v1.0.46+49-development.apk.sha256",
+          "commit_sha": "d4434bd27e272d436a4897d23945203f1ea8a15a",
+          "published_at": "2026-12-02T10:19:07.949904+00:00",
+          "run_id": "46859069312"
         }
       },
       "last_build": {
         "channel": "development",
         "branch": "development",
-        "commit_sha": "d0641269547af8da359fe64350d5b54f061e246c",
-        "version_name": "1.0.45",
-        "build_number": 48,
-        "release_tag": "onewallet-v1.0.45+48-development",
-        "built_at": "2026-12-02T09:39:29.885126+00:00",
-        "status": "published"
-      },
-      "active_reservation": {
-        "reservation_id": "onewallet-b49-run46859069312",
-        "run_id": "46859069312",
-        "run_attempt": 1,
-        "app_id": "onewallet",
-        "channel": "development",
-        "is_prerelease": true,
-        "branch": "development",
+        "commit_sha": "d4434bd27e272d436a4897d23945203f1ea8a15a",
         "version_name": "1.0.46",
         "build_number": 49,
-        "version_full": "1.0.46+49",
         "release_tag": "onewallet-v1.0.46+49-development",
-        "release_title": "Onewallet v1.0.46+49 (Development)",
-        "apk_asset_name": "onewallet-v1.0.46+49-development.apk",
-        "metadata_asset_name": "onewallet-v1.0.46+49-development-metadata.json",
-        "commit_sha": null,
-        "reserved_at": "2026-12-02T10:14:27.495056+00:00",
-        "status": "reserved",
-        "updated_at": "2026-12-02T10:14:27.495056+00:00"
+        "built_at": "2026-12-02T10:19:07.949904+00:00",
+        "status": "published"
       },
+      "active_reservation": null,
       "reservations": [
         {
           "reservation_id": "onewallet-b2-run44596974652",
@@ -365,10 +346,10 @@
           "release_title": "Onewallet v1.0.46+49 (Development)",
           "apk_asset_name": "onewallet-v1.0.46+49-development.apk",
           "metadata_asset_name": "onewallet-v1.0.46+49-development-metadata.json",
-          "commit_sha": null,
+          "commit_sha": "d4434bd27e272d436a4897d23945203f1ea8a15a",
           "reserved_at": "2026-12-02T10:14:27.495056+00:00",
-          "status": "reserved",
-          "updated_at": "2026-12-02T10:14:27.495056+00:00"
+          "status": "published",
+          "updated_at": "2026-12-02T10:19:07.949904+00:00"
         }
       ]
     }
