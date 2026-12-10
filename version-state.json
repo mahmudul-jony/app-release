@@ -351,6 +351,54 @@
           "status": "published",
           "updated_at": "2026-12-02T10:19:07.949904+00:00"
         }
+      ],
+      "allowed_branches": [
+        "development",
+        "main"
+      ]
+    },
+    "leaflet-map": {
+      "app_id": "leaflet-map",
+      "app_name": "Leaflet Map",
+      "repository": "mahmudul-jony/Leaflet-map",
+      "source_path": "flutter_app",
+      "package_name": "com.example.journey_planner",
+      "current_version_name": "1.0.0",
+      "current_build_number": 1,
+      "flutter_version": "3.41.9",
+      "flutter_channel": "stable",
+      "java_version": "17",
+      "updated_at": null,
+      "channels": {
+        "production": {
+          "channel": "production",
+          "version_name": null,
+          "build_number": 0,
+          "release_tag": null,
+          "apk_asset_name": null,
+          "apk_download_url": null,
+          "sha256_download_url": null,
+          "commit_sha": null,
+          "published_at": null,
+          "run_id": null
+        },
+        "development": {
+          "channel": "development",
+          "version_name": null,
+          "build_number": 0,
+          "release_tag": null,
+          "apk_asset_name": null,
+          "apk_download_url": null,
+          "sha256_download_url": null,
+          "commit_sha": null,
+          "published_at": null,
+          "run_id": null
+        }
+      },
+      "active_reservation": null,
+      "reservations": [],
+      "allowed_branches": [
+        "flutter-app"
       ]
     }
   }
