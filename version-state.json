@@ -351,6 +351,10 @@
           "status": "published",
           "updated_at": "2026-12-02T10:19:07.949904+00:00"
         }
+      ],
+      "allowed_branches": [
+        "development",
+        "main"
       ]
     },
     "leaflet-map": {
@@ -392,7 +396,10 @@
         }
       },
       "active_reservation": null,
-      "reservations": []
+      "reservations": [],
+      "allowed_branches": [
+        "flutter-app"
+      ]
     }
   }
 }
