@@ -368,7 +368,7 @@
       "flutter_version": "3.41.9",
       "flutter_channel": "stable",
       "java_version": "17",
-      "updated_at": "2026-12-10T15:57:47.780138+00:00",
+      "updated_at": "2026-12-10T16:01:42.762349+00:00",
       "channels": {
         "production": {
           "channel": "production",
@@ -384,37 +384,18 @@
         },
         "development": {
           "channel": "development",
-          "version_name": null,
-          "build_number": 0,
-          "release_tag": null,
-          "apk_asset_name": null,
-          "apk_download_url": null,
-          "sha256_download_url": null,
-          "commit_sha": null,
-          "published_at": null,
-          "run_id": null
+          "version_name": "1.0.1",
+          "build_number": 2,
+          "release_tag": "leaflet-map-v1.0.1+2-development",
+          "apk_asset_name": "leaflet-map-v1.0.1+2-development.apk",
+          "apk_download_url": "https://github.com/mahmudul-jony/app-release/releases/download/leaflet-map-v1.0.1+2-development/leaflet-map-v1.0.1+2-development.apk",
+          "sha256_download_url": "https://github.com/mahmudul-jony/app-release/releases/download/leaflet-map-v1.0.1+2-development/leaflet-map-v1.0.1+2-development.apk.sha256",
+          "commit_sha": "6744e5bd102d31ee7698adca1ad8749511fe6feb",
+          "published_at": "2026-12-10T16:01:42.762349+00:00",
+          "run_id": "48586651249"
         }
       },
-      "active_reservation": {
-        "reservation_id": "leaflet-map-b2-run48586651249",
-        "run_id": "48586651249",
-        "run_attempt": 1,
-        "app_id": "leaflet-map",
-        "channel": "development",
-        "is_prerelease": true,
-        "branch": "flutter-app",
-        "version_name": "1.0.1",
-        "build_number": 2,
-        "version_full": "1.0.1+2",
-        "release_tag": "leaflet-map-v1.0.1+2-development",
-        "release_title": "Leaflet Map v1.0.1+2 (Development)",
-        "apk_asset_name": "leaflet-map-v1.0.1+2-development.apk",
-        "metadata_asset_name": "leaflet-map-v1.0.1+2-development-metadata.json",
-        "commit_sha": null,
-        "reserved_at": "2026-12-10T15:57:47.780138+00:00",
-        "status": "reserved",
-        "updated_at": "2026-12-10T15:57:47.780138+00:00"
-      },
+      "active_reservation": null,
       "reservations": [
         {
           "reservation_id": "leaflet-map-b2-run48586651249",
@@ -431,15 +412,25 @@
           "release_title": "Leaflet Map v1.0.1+2 (Development)",
           "apk_asset_name": "leaflet-map-v1.0.1+2-development.apk",
           "metadata_asset_name": "leaflet-map-v1.0.1+2-development-metadata.json",
-          "commit_sha": null,
+          "commit_sha": "6744e5bd102d31ee7698adca1ad8749511fe6feb",
           "reserved_at": "2026-12-10T15:57:47.780138+00:00",
-          "status": "reserved",
-          "updated_at": "2026-12-10T15:57:47.780138+00:00"
+          "status": "published",
+          "updated_at": "2026-12-10T16:01:42.762349+00:00"
         }
       ],
       "allowed_branches": [
         "flutter-app"
-      ]
+      ],
+      "last_build": {
+        "channel": "development",
+        "branch": "flutter-app",
+        "commit_sha": "6744e5bd102d31ee7698adca1ad8749511fe6feb",
+        "version_name": "1.0.1",
+        "build_number": 2,
+        "release_tag": "leaflet-map-v1.0.1+2-development",
+        "built_at": "2026-12-10T16:01:42.762349+00:00",
+        "status": "published"
+      }
     }
   }
 }
