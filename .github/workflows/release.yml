@@ -10,6 +10,7 @@ on:
         type: choice
         options:
           - development
+          - flutter-app
           - main
       app:
         description: 'Application identifier'
@@ -18,6 +19,7 @@ on:
         type: choice
         options:
           - onewallet
+          - leaflet-map
 
 permissions:
   contents: write
@@ -38,6 +40,8 @@ jobs:
       APP_NAME: ${{ steps.reserve.outputs.APP_NAME }}
       REPOSITORY: ${{ steps.reserve.outputs.REPOSITORY }}
       PACKAGE_NAME: ${{ steps.reserve.outputs.PACKAGE_NAME }}
+      SOURCE_PATH: ${{ steps.reserve.outputs.SOURCE_PATH }}
+      SOURCE_PATH: ${{ steps.reserve.outputs.SOURCE_PATH }}
       VERSION_NAME: ${{ steps.reserve.outputs.VERSION_NAME }}
       BUILD_NUMBER: ${{ steps.reserve.outputs.BUILD_NUMBER }}
       VERSION_CODE: ${{ steps.reserve.outputs.VERSION_CODE }}
@@ -97,7 +101,10 @@ jobs:
         run: |
           set -euo pipefail
           echo "Fetching target branch pubspec.yaml for ${{ inputs.app }} (${{ inputs.branch }})..."
-          REPO_NAME=$(python -c "import json; data=json.load(open('version-state.json')); print(data.get('apps', {}).get('${{ inputs.app }}', {}).get('repository', 'mahmudul-jony/Onewallet'))")
+          REPO_NAME=$(python -c "import json; data=json.load(open('version-state.json')); print(data['apps']['${{ inputs.app }}']['repository'])")
+          SOURCE_PATH=$(python -c "import json; data=json.load(open('version-state.json')); print(data['apps']['${{ inputs.app }}'].get('source_path', '.'))")
+          PUBSPEC_PATH="${SOURCE_PATH%/}/pubspec.yaml"
+          [[ "$SOURCE_PATH" == "." ]] && PUBSPEC_PATH="pubspec.yaml"
           echo "Target repository: $REPO_NAME, branch: ${{ inputs.branch }}"
 
           TEMP_PUBSPEC="$RUNNER_TEMP/source_pubspec.yaml"
@@ -107,7 +114,7 @@ jobs:
             -H "Authorization: Bearer $SOURCE_REPO_TOKEN" \
             -H "User-Agent: app-release-workflow" \
             -H "Accept: application/vnd.github.raw" \
-            "https://api.github.com/repos/$REPO_NAME/contents/pubspec.yaml?ref=${{ inputs.branch }}")
+            "https://api.github.com/repos/$REPO_NAME/contents/$PUBSPEC_PATH?ref=${{ inputs.branch }}")
 
           if [ "$HTTP_STATUS" -eq 200 ] && [ -s "$TEMP_PUBSPEC" ]; then
             echo "Successfully fetched source pubspec.yaml (HTTP 200)."
@@ -224,7 +231,7 @@ jobs:
       - name: Apply reserved version to source pubspec.yaml (runner memory only)
         run: |
           python central-repo/scripts/manage_version.py apply-to-source \
-            --source-dir source-repo \
+            --source-dir "source-repo/${{ needs.reserve-version.outputs.SOURCE_PATH }}" \
             --version-name "${{ needs.reserve-version.outputs.VERSION_NAME }}" \
             --build-number "${{ needs.reserve-version.outputs.BUILD_NUMBER }}"
 
@@ -272,7 +279,7 @@ jobs:
           cache: true
 
       - name: Configure Android local.properties
-        working-directory: source-repo
+        working-directory: source-repo/${{ needs.reserve-version.outputs.SOURCE_PATH }}
         shell: bash
         run: |
           FLUTTER_BIN="$(command -v flutter)"
@@ -281,7 +288,7 @@ jobs:
           echo "Configured android/local.properties with flutter.sdk=$FLUTTER_ROOT"
 
       - name: Setup Android release signing
-        working-directory: source-repo
+        working-directory: source-repo/${{ needs.reserve-version.outputs.SOURCE_PATH }}
         shell: bash
         env:
           ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
@@ -309,11 +316,11 @@ jobs:
           echo "Android release signing configured with key alias: $KEY_ALIAS"
 
       - name: Install Flutter dependencies
-        working-directory: source-repo
+        working-directory: source-repo/${{ needs.reserve-version.outputs.SOURCE_PATH }}
         run: flutter pub get
 
       - name: Generate app icons (if configured)
-        working-directory: source-repo
+        working-directory: source-repo/${{ needs.reserve-version.outputs.SOURCE_PATH }}
         shell: bash
         run: |
           if grep -q "flutter_launcher_icons:" pubspec.yaml; then
@@ -324,7 +331,7 @@ jobs:
           fi
 
       - name: Build signed release APK
-        working-directory: source-repo
+        working-directory: source-repo/${{ needs.reserve-version.outputs.SOURCE_PATH }}
         shell: bash
         env:
           VERSION_NAME: ${{ needs.reserve-version.outputs.VERSION_NAME }}
@@ -358,7 +365,7 @@ jobs:
         shell: bash
         env:
           EXPECTED_PACKAGE_NAME: ${{ needs.reserve-version.outputs.PACKAGE_NAME }}
-          APK_PATH: "source-repo/build/app/outputs/flutter-apk/app-release.apk"
+          APK_PATH: "source-repo/${{ needs.reserve-version.outputs.SOURCE_PATH }}/build/app/outputs/flutter-apk/app-release.apk"
           ASSET_NAME: ${{ needs.reserve-version.outputs.APK_ASSET_NAME }}
           METADATA_NAME: ${{ needs.reserve-version.outputs.METADATA_ASSET_NAME }}
         run: |
