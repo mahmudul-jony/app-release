@@ -366,6 +366,28 @@ jobs:
           EOF
           echo "Generated Android scaffold and configured Leaflet Map package/signing Gradle settings."
 
+          # Flutter's release manifest does not include INTERNET by default.
+          # Add it explicitly so release APKs can fetch map tiles and web APIs.
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+
+          manifest = Path("android/app/src/main/AndroidManifest.xml")
+          content = manifest.read_text(encoding="utf-8")
+          permission = '<uses-permission android:name="android.permission.INTERNET" />'
+          if permission not in content:
+              content, count = re.subn(
+                  r"(<application\\b)",
+                  permission + "\\n    \\1",
+                  content,
+                  count=1,
+              )
+              if count != 1:
+                  raise SystemExit("Could not insert INTERNET permission into AndroidManifest.xml")
+              manifest.write_text(content, encoding="utf-8")
+          print("Verified INTERNET permission in release AndroidManifest.xml")
+          PY
+
       - name: Configure Android local.properties
         working-directory: source-repo/${{ needs.reserve-version.outputs.SOURCE_PATH }}
         shell: bash
