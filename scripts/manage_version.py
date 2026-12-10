@@ -232,6 +232,12 @@ def cmd_reserve(args: argparse.Namespace) -> Dict[str, Any]:
 
     app_config = data["apps"][app_id]
     branch_clean = args.branch.strip().lower()
+    allowed_branches = app_config.get("allowed_branches")
+    if allowed_branches and branch_clean not in allowed_branches:
+        raise ValueError(
+            f"Branch '{branch_clean}' is not enabled for app '{app_id}'. "
+            f"Allowed branches: {allowed_branches}"
+        )
     channel, is_prerelease = resolve_channel(branch_clean)
 
     run_id = str(args.run_id or os.getenv("GITHUB_RUN_ID", "manual-local"))
