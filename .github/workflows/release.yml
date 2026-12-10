@@ -41,7 +41,6 @@ jobs:
       REPOSITORY: ${{ steps.reserve.outputs.REPOSITORY }}
       PACKAGE_NAME: ${{ steps.reserve.outputs.PACKAGE_NAME }}
       SOURCE_PATH: ${{ steps.reserve.outputs.SOURCE_PATH }}
-      SOURCE_PATH: ${{ steps.reserve.outputs.SOURCE_PATH }}
       VERSION_NAME: ${{ steps.reserve.outputs.VERSION_NAME }}
       BUILD_NUMBER: ${{ steps.reserve.outputs.BUILD_NUMBER }}
       VERSION_CODE: ${{ steps.reserve.outputs.VERSION_CODE }}
