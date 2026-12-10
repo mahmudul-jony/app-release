@@ -7,7 +7,7 @@ Handles:
   2. Strict monotonic increase: reserved build numbers are NEVER reused or decreased.
   3. Channel separation:
      - 'main' branch        -> 'production' channel (prerelease: false)
-     - 'development' branch -> 'development' channel (prerelease: true)
+     - 'development' and app-specific development branches -> 'development' channel (prerelease: true)
   4. Version progression rules:
      - 'development': patch version +1, build number +1
      - 'main'       : version name unchanged, build number +1
@@ -134,7 +134,7 @@ def resolve_channel(branch: str) -> Tuple[str, bool]:
     branch_clean = branch.strip().lower()
     if branch_clean == "main":
         return "production", False
-    elif branch_clean == "development":
+    elif branch_clean in ("development", "flutter-app"):
         return "development", True
     else:
         raise ValueError(
@@ -247,6 +247,7 @@ def cmd_reserve(args: argparse.Namespace) -> Dict[str, Any]:
                 "APP_NAME": app_config.get("app_name", args.app.title()),
                 "REPOSITORY": app_config.get("repository", f"mahmudul-jony/{args.app}"),
                 "PACKAGE_NAME": app_config.get("package_name", ""),
+                "SOURCE_PATH": str(app_config.get("source_path", ".")),
                 "VERSION_NAME": res["version_name"],
                 "BUILD_NUMBER": str(res["build_number"]),
                 "VERSION_CODE": str(res["build_number"]),
@@ -308,6 +309,7 @@ def cmd_reserve(args: argparse.Namespace) -> Dict[str, Any]:
 
     app_name = app_config.get("app_name", args.app.title())
     package_name = app_config.get("package_name", "")
+    source_path = str(app_config.get("source_path", "."))
     flutter_version = app_config.get("flutter_version", "3.41.9")
     flutter_channel = app_config.get("flutter_channel", "stable")
     java_version = app_config.get("java_version", "17")
@@ -362,6 +364,7 @@ def cmd_reserve(args: argparse.Namespace) -> Dict[str, Any]:
         "APP_NAME": app_name,
         "REPOSITORY": repository,
         "PACKAGE_NAME": package_name,
+        "SOURCE_PATH": source_path,
         "CURRENT_VERSION_NAME": current_ver,
         "CURRENT_BUILD_NUMBER": str(current_build),
         "NEXT_VERSION_NAME": next_ver,
