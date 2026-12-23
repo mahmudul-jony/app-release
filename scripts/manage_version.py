@@ -134,11 +134,11 @@ def resolve_channel(branch: str) -> Tuple[str, bool]:
     branch_clean = branch.strip().lower()
     if branch_clean == "main":
         return "production", False
-    elif branch_clean in ("development", "flutter-app"):
+    elif branch_clean == "development":
         return "development", True
     else:
         raise ValueError(
-            f"Unsupported branch '{branch}'. Central release supports 'main', 'development', and configured development branches."
+            f"Unsupported branch '{branch}'. Central release supports only 'development' and 'main'."
         )
 
 
@@ -165,7 +165,7 @@ def calculate_next_version(
 
     branch_norm = branch.strip().lower()
 
-    if branch_norm in ("development", "flutter-app"):
+    if branch_norm == "development":
         next_version_name = bump_patch(current_version_name)
     elif branch_norm == "main":
         next_version_name = current_version_name.strip()

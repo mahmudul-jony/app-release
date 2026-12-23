@@ -10,7 +10,6 @@ on:
         type: choice
         options:
           - development
-          - flutter-app
           - main
       app:
         description: 'Application identifier'
@@ -19,7 +18,6 @@ on:
         type: choice
         options:
           - onewallet
-          - leaflet-map
 
 permissions:
   contents: write
@@ -276,111 +274,6 @@ jobs:
           flutter-version: ${{ needs.reserve-version.outputs.FLUTTER_VERSION }}
           channel: ${{ needs.reserve-version.outputs.FLUTTER_CHANNEL }}
           cache: true
-
-      - name: Generate Android platform and configure release signing
-        if: ${{ needs.reserve-version.outputs.APP_ID == 'leaflet-map' }}
-        working-directory: source-repo/${{ needs.reserve-version.outputs.SOURCE_PATH }}
-        shell: bash
-        run: |
-          set -euo pipefail
-          if [[ ! -d android ]]; then
-            echo "Android platform folder missing; generating Flutter Android scaffold..."
-            flutter create --platforms=android --org com.example --project-name journey_planner .
-          fi
-
-          if [[ ! -f android/app/build.gradle.kts ]]; then
-            echo "::error::Expected Android Kotlin Gradle file android/app/build.gradle.kts was not generated."
-            exit 1
-          fi
-
-          cat > android/app/build.gradle.kts <<'EOF'
-          import java.util.Properties
-          import java.io.FileInputStream
-
-          plugins {
-              id("com.android.application")
-              id("kotlin-android")
-              id("dev.flutter.flutter-gradle-plugin")
-          }
-
-          android {
-              namespace = "com.example.journey_planner"
-              compileSdk = flutter.compileSdkVersion
-              ndkVersion = flutter.ndkVersion
-
-              compileOptions {
-                  sourceCompatibility = JavaVersion.VERSION_17
-                  targetCompatibility = JavaVersion.VERSION_17
-              }
-
-              kotlinOptions {
-                  jvmTarget = JavaVersion.VERSION_17.toString()
-              }
-
-              val keystoreProperties = Properties()
-              val keystorePropertiesFile = rootProject.file("key.properties")
-              if (keystorePropertiesFile.exists()) {
-                  keystoreProperties.load(FileInputStream(keystorePropertiesFile))
-              }
-
-              signingConfigs {
-                  create("release") {
-                      keyAlias = keystoreProperties.getProperty("keyAlias")
-                      keyPassword = keystoreProperties.getProperty("keyPassword")
-                      storeFile = keystoreProperties.getProperty("storeFile")?.let { file(it) }
-                      storePassword = keystoreProperties.getProperty("storePassword")
-                  }
-              }
-
-              defaultConfig {
-                  applicationId = "com.example.journey_planner"
-                  minSdk = flutter.minSdkVersion
-                  targetSdk = flutter.targetSdkVersion
-                  versionCode = flutter.versionCode
-                  versionName = flutter.versionName
-              }
-
-              buildTypes {
-                  getByName("debug") {
-                      signingConfig = if (keystorePropertiesFile.exists()) {
-                          signingConfigs.getByName("release")
-                      } else {
-                          signingConfigs.getByName("debug")
-                      }
-                  }
-                  release {
-                      signingConfig = if (keystorePropertiesFile.exists()) {
-                          signingConfigs.getByName("release")
-                      } else {
-                          signingConfigs.getByName("debug")
-                      }
-                      isMinifyEnabled = false
-                      isShrinkResources = false
-                  }
-              }
-          }
-
-          flutter {
-              source = "../.."
-          }
-          EOF
-          echo "Generated Android scaffold and configured Leaflet Map package/signing Gradle settings."
-
-          # Flutter's release manifest does not include INTERNET by default.
-          # Add it explicitly so release APKs can fetch map tiles and web APIs.
-          python3 - <<'PY'
-          from pathlib import Path
-          manifest = Path("android/app/src/main/AndroidManifest.xml")
-          content = manifest.read_text(encoding="utf-8")
-          permission = '<uses-permission android:name="android.permission.INTERNET" />'
-          if permission not in content:
-              insertion_point = content.find("<application")
-              if insertion_point < 0:
-                  raise SystemExit("Could not find application tag in AndroidManifest.xml")
-              content = content[:insertion_point] + permission + "\n    " + content[insertion_point:]
-              manifest.write_text(content, encoding="utf-8")
-          print("Verified INTERNET permission in release AndroidManifest.xml")
-          PY
 
       - name: Configure Android local.properties
         working-directory: source-repo/${{ needs.reserve-version.outputs.SOURCE_PATH }}
